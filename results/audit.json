@@ -1,0 +1,82 @@
+{
+  "rows": 158175,
+  "row_label_counts": {
+    "0": 89557,
+    "1": 19030,
+    "2": 33076,
+    "3": 16512
+  },
+  "empty_rows": 41381,
+  "empty_rows_labels": {
+    "0": 41381
+  },
+  "rows_no_tracked_satellite": 42811,
+  "nonempty_duplicate_rows": 12224,
+  "nonempty_duplicate_groups": 6112,
+  "duplicate_rows_conflicting_labels": 1256,
+  "spoof_labels_on_inactive_channels": 3002,
+  "reused_recording_pairs": 7,
+  "rows_in_reused_recordings": 40834,
+  "twin_identical_spoof_samples": {
+    "1": {
+      "identical": 2503,
+      "total": 8613,
+      "fraction": 0.2906072216417044
+    },
+    "2": {
+      "identical": 29,
+      "total": 15693,
+      "fraction": 0.0018479576881412095
+    },
+    "3": {
+      "identical": 1851,
+      "total": 2778,
+      "fraction": 0.6663066954643628
+    }
+  },
+  "twin_changed_features": {
+    "1": {
+      "CN0": 5610,
+      "Carrier_Doppler_hz": 500,
+      "Pseudorange_m": 497
+    },
+    "2": {
+      "Carrier_phase_cycles": 10373,
+      "Carrier_Doppler_hz": 2247,
+      "Pseudorange_m": 5291
+    },
+    "3": {
+      "EC": 927,
+      "LC": 927,
+      "PQP": 927
+    }
+  },
+  "channel_samples": 510555,
+  "channel_label_counts": {
+    "0": 383802,
+    "1": 41780,
+    "2": 44232,
+    "3": 40741
+  },
+  "recordings": 23,
+  "campaign_counts": {
+    "A": {
+      "0": 57662,
+      "1": 10948,
+      "2": 9800,
+      "3": 16711
+    },
+    "B": {
+      "0": 86378,
+      "1": 20852,
+      "2": 22932,
+      "3": 2778
+    },
+    "C": {
+      "0": 239762,
+      "1": 9980,
+      "2": 11500,
+      "3": 21252
+    }
+  }
+}

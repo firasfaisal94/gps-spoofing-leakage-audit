@@ -39,13 +39,12 @@ def fig_collapse():
     x = np.arange(len(stages))
     for i, m in enumerate(MODELS):
         ax.bar(x + (i - 2) * w, [s[1].get(m, np.nan) for s in stages], w, label=m, color=COL[m])
-    ax.axhline(0.5, color="gray", ls="--", lw=0.8)
-    ax.text(-0.45, 0.51, "chance", color="gray", ha="left", va="bottom", fontsize=8)
+    ax.axhline(0.5, color="gray", ls="--", lw=0.8, label="chance")
     ax.axvspan(len(stages) - 1.5, len(stages) - 0.5, color="#f1f1f1", zorder=0)
-    ax.set_xticks(x, [s[0] for s in stages])
+    ax.set_xticks(x, [s[0] for s in stages], fontsize=7.5)
     ax.set_ylabel("Balanced accuracy")
     ax.set_ylim(0.3, 1.02)
-    ax.legend(ncol=5, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, 1.18), frameon=False)
+    ax.legend(ncol=6, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, 1.18), frameon=False)
     save(fig, "fig1_collapse")
 
 
@@ -102,7 +101,7 @@ def fig_feature_auc():
             ax.text(j, i, f"{m.values[i, j]:.2f}", ha="center", va="center", fontsize=5.5,
                     color="white" if m.values[i, j] < 0.8 else "black")
     ax.axhline(len(exp.SMOOTH) - 0.5, color="white", lw=2)
-    fig.colorbar(im, ax=ax, fraction=0.04, label="AUC (orientation-free)")
+    fig.colorbar(im, ax=ax, fraction=0.04, label="AUC, max(AUC, 1 − AUC)")
     save(fig, "fig3_feature_auc")
 
 
@@ -116,8 +115,9 @@ def fig_ga():
     fig, ax = plt.subplots(figsize=(3.4, 2.4))
     for r in res:
         h = pd.DataFrame(r["history"])
-        ax.plot(h.gen, h.best, marker="o", ms=3, label=f"test campaign {r['test_campaign']}")
+        ax.plot(h.gen + 1, h.best, marker="o", ms=3, label=f"test campaign {r['test_campaign']}")
     ax.set_xlabel("Generation")
+    ax.set_xticks(range(1, 13, 1))
     ax.set_ylabel("Best inner fitness F(m)")
     ax.legend(fontsize=7, frameon=False)
     save(fig, "fig4_ga")
